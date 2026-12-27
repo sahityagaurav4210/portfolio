@@ -89,7 +89,7 @@ function Hero({ url, heroSection }: Readonly<IHeroProps>): ReactNode {
           >
             My name is{' '}
             <span className='text-blue-800 font-bold' ref={nameRef} id='name'>
-              {heroSection?.displayName ?? profile.name}
+              {heroSection?.fullName ?? heroSection?.displayName ?? profile.name}
             </span>
           </h1>
 
@@ -182,4 +182,5 @@ function Hero({ url, heroSection }: Readonly<IHeroProps>): ReactNode {
   );
 }
 
-export default React.memo(Hero);
+const MemoizedHero = React.memo(Hero);
+export default MemoizedHero;

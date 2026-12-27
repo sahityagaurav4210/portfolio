@@ -22,7 +22,7 @@ const Navbar: React.FC<INavbarProps> = ({ menuItems, heroSection }) => {
       const link = document.createElement('a');
 
       link.href = resumeUrl;
-      link.download = 'Gaurav Sahitya CV.pdf';
+      link.download = `${heroSection?.displayName ?? 'Gaurav Sahitya'} CV.pdf`;
       document.body.appendChild(link);
 
       link.click();
@@ -74,7 +74,7 @@ const Navbar: React.FC<INavbarProps> = ({ menuItems, heroSection }) => {
             <div className='rounded-lg bg-zinc-50 ring-1 ring-offset-1 ring-blue-400 shadow-md outline-none shadow-blue-900 border border-blue-600 border-dashed'>
               <div className='px-5 pb-6 pt-5'>
                 <div className='flex items-center justify-between'>
-                  <Logo />
+                  <Logo designation={heroSection?.designation} displayName={heroSection?.displayName} />
                   <div className='-mr-2 -mt-4'>
                     <button
                       type='button'
@@ -123,4 +123,5 @@ const Navbar: React.FC<INavbarProps> = ({ menuItems, heroSection }) => {
   );
 };
 
-export default React.memo(Navbar);
+const MemoizedNavbar = React.memo(Navbar);
+export default MemoizedNavbar;
