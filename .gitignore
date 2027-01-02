@@ -10,6 +10,7 @@ lerna-debug.log*
 .env.production
 
 credentials.json
+secrets.json
 
 node_modules
 dist
